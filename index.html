@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MatherFosol — AI-Powered Direct Farm-to-Consumer Agri-Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" onclick="switchTab('marketplaceView'); return false;">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">MatherFosol <span class="brand-ai">AI</span></span>
+          <span class="brand-tag">মাঠ থেকে ঘরে</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button type="button" class="tab-btn active" data-tab="marketplaceView">মার্কেটপ্লেস ও AI</button>
+        <button type="button" class="tab-btn" data-tab="hubForecastView">হাব AI ফোরকাস্ট</button>
+        <button type="button" class="tab-btn" data-tab="trackingView">অর্ডার ট্র্যাকিং</button>
+        <button type="button" class="tab-btn" data-tab="authView" id="authTabBtn">লগইন / রেজিস্টার</button>
+      </nav>
+
+      <div class="nav-right">
+        <div class="location-select" title="আপনার ডেলিভারি জেলা">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <select id="buyerDistrict" aria-label="আপনার জেলা নির্বাচন করুন">
+            <option value="Dhaka" selected>ঢাকা</option>
+            <option value="Sylhet">সিলেট</option>
+            <option value="Chattogram">চট্টগ্রাম</option>
+            <option value="Rajshahi">রাজশাহী</option>
+            <option value="Khulna">খুলনা</option>
+          </select>
+        </div>
+
+        <div id="userBadge" class="user-pill hidden">
+          <span class="user-avatar" id="userAvatarInitial">র</span>
+          <span id="userBadgeName"></span>
+          <button type="button" id="logoutBtn" class="logout-btn">লগআউট</button>
+        </div>
+
+        <button id="openCartBtn" class="cart-trigger" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span>কার্ট (<span id="cartCount">0</span>)</span>
+          <span class="cart-divider">·</span>
+          <span><span id="cartWeightBadge">0</span> কেজি</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: Marketplace & AI Assistant -->
+  <div id="marketplaceView" class="tab-panel active">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="pulse-dot"></span>
+            Dual-Sided AI · UN SDG 12.3 &amp; 2.3
+          </div>
+          <h1>কৃষকের মাঠ থেকে ফসল, <span>ন্যায্য মূল্যে ঘরে</span></h1>
+          <p class="hero-lead">
+            অথরিটি সরাসরি কৃষকের কাছ থেকে সংগ্রহ করে নিকটতম হাব থেকে ডেলিভারি দেয়। আগে ১–২ কেজি স্যাম্পল যাচাই করে ইউনিক ID দিয়ে ১০০+ কেজি অর্ডার করুন।
+          </p>
+
+          <div class="impact-strip">
+            <div class="impact-stat">
+              <strong>৩০–৪০%</strong>
+              <span>অপচয় রোধ</span>
+            </div>
+            <div class="impact-stat">
+              <strong>২৫–৪০%</strong>
+              <span>কৃষকের আয় বৃদ্ধি</span>
+            </div>
+            <div class="impact-stat">
+              <strong>১–৮ ঘণ্টা</strong>
+              <span>দ্রুত ডেলিভারি</span>
+            </div>
+          </div>
+
+          <div class="feature-strip">
+            <div class="feature-chip">
+              <div class="chip-icon">🗣️</div>
+              <div>
+                <strong>আঞ্চলিক ভাষা AI</strong>
+                <small>কদু → লাউ, বাইগুন → বেগুন</small>
+              </div>
+            </div>
+            <div class="feature-chip">
+              <div class="chip-icon">⚡</div>
+              <div>
+                <strong>প্রক্সিমিটি হাব</strong>
+                <small>নিকটতম হাব থেকে সরবরাহ</small>
+              </div>
+            </div>
+            <div class="feature-chip">
+              <div class="chip-icon">📦</div>
+              <div>
+                <strong>স্যাম্পল থেকে বাল্ক</strong>
+                <small>ID দিয়ে পুনঃঅর্ডার</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Smart Shopping & Cost-Proximity Assistant -->
+        <div class="ai-panel">
+          <div class="ai-panel-header">
+            <div class="ai-title-wrap">
+              <div class="ai-icon">AI</div>
+              <div>
+                <h2>স্মার্ট কস্ট-অপ্টিমাইজার</h2>
+                <p>পণ্য, পরিমাণ ও জেলা লিখুন</p>
+              </div>
+            </div>
+            <span class="ai-status">
+              <span class="status-dot"></span> Proximity Engine
+            </span>
+          </div>
+
+          <div id="chatMessages" class="chat-stream">
+            <div class="chat-msg bot">
+              <p>স্বাগতম! কোন জেলায় কী পণ্য ও কত কেজি লাগবে লিখুন। আঞ্চলিক নামে (<em>কদু, বাইগুন, ভেন্ডি, মইচ, চাউল</em>) লিখলেও AI সঠিক পণ্য ও সাশ্রয়ী হাব খুঁজে দেবে।</p>
+            </div>
+          </div>
+
+          <div class="prompt-suggestions">
+            <button type="button" class="suggestion-pill" data-query="আমার সিলেটে ৫ কেজি গোল আলু আর ২ কেজি কদু লাগবে">
+              সিলেটে ৫ কেজি গোল আলু + ২ কেজি কদু
+            </button>
+            <button type="button" class="suggestion-pill" data-query="ঢাকায় ২ কেজি বাইগুন, ৩ কেজি ভেন্ডি আর ১ কেজি মইচ লাগবে">
+              ঢাকায় ২ কেজি বাইগুন + ৩ কেজি ভেন্ডি + ১ কেজি মইচ
+            </button>
+          </div>
+
+          <form id="chatForm" class="chat-composer">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="যেমন: ঢাকায় ২ কেজি চাউল ও ৩ কেজি কদু..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit">বিশ্লেষণ</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk Reorder by Unique Product ID -->
+    <section class="container bulk-section">
+      <div class="bulk-bar">
+        <div class="bulk-bar-info">
+          <span class="section-eyebrow">BULK REORDER</span>
+          <h3>ইউনিক ID দিয়ে বড় অর্ডার</h3>
+          <p>স্যাম্পল পছন্দ হলে ID (যেমন: <code>MF-201</code>) দিয়ে সরাসরি ৫০–১০০+ কেজি অর্ডার করুন।</p>
+        </div>
+        <form id="bulkOrderForm" class="bulk-form">
+          <input type="text" id="bulkProductIdInput" class="input-control" placeholder="ID (যেমন: MF-201)" required />
+          <div class="kg-input-wrap">
+            <input type="number" id="bulkQtyInput" min="1" max="5000" value="100" required />
+            <span>কেজি</span>
+          </div>
+          <button type="submit" class="btn-primary">কার্টে যোগ করুন</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <main class="container catalog-section">
+      <div class="section-top">
+        <div>
+          <h2>কৃষিপণ্য (<span id="productCountLabel">0</span>)</h2>
+          <p class="section-sub">গন্তব্য: <strong id="selectedDestLabel">ঢাকা</strong> · উৎস জেলা ও ডেলিভারি সময়</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" id="productSearchInput" class="input-control search-box" placeholder="নাম, আঞ্চলিক নাম বা ID (MF-201)..." />
+          </div>
+
+          <select id="sourceDistrictFilter" class="input-control" aria-label="উৎস জেলা">
+            <option value="ALL">সব উৎস জেলা</option>
+            <option value="Bogura">বগুড়া</option>
+            <option value="Rangpur">রংপুর</option>
+            <option value="Dinajpur">দিনাজপুর</option>
+            <option value="Rajshahi">রাজশাহী</option>
+            <option value="Pabna">পাবনা</option>
+            <option value="Jashore">যশোর</option>
+            <option value="Cumilla">কুমিল্লা</option>
+            <option value="Narsingdi">নরসিংদী</option>
+            <option value="Manikganj">মানিকগঞ্জ</option>
+            <option value="Munshiganj">মুন্সিগঞ্জ</option>
+          </select>
+
+          <select id="categoryFilter" class="input-control" aria-label="ক্যাটাগরি">
+            <option value="ALL">সব ক্যাটাগরি</option>
+            <option value="Grain">চাল ও শস্য</option>
+            <option value="Vegetable">শাকসবজি</option>
+            <option value="Spice">মসলা ও পেঁয়াজ</option>
+            <option value="Fruit">ফলমূল</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </main>
+  </div>
+
+  <!-- VIEW 2: Seller-Side Hub AI Demand Forecasting -->
+  <section id="hubForecastView" class="tab-panel container page-section">
+    <div class="section-top">
+      <div>
+        <span class="section-eyebrow">DUAL-SIDED AI · HUB FORECAST</span>
+        <h2>হাব AI ফোরকাস্ট ও প্রি-স্টকিং</h2>
+        <p class="section-sub">প্রতিটি হাবের দৈনিক ন্যূনতম চাহিদা ও প্রি-স্টক পূর্বাভাস</p>
+      </div>
+      <div class="filter-bar">
+        <select id="hubSelectFilter" class="input-control" aria-label="হাব নির্বাচন">
+          <option value="ALL">সব মাইক্রো-হাব</option>
+          <option value="Dhaka">ঢাকা হাব</option>
+          <option value="Sylhet">সিলেট হাব</option>
+          <option value="Chattogram">চট্টগ্রাম হাব</option>
+          <option value="Rajshahi">রাজশাহী হাব</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="hubKpiRow" class="kpi-grid"></div>
+    <div id="hubForecastGrid" class="forecast-grid"></div>
+
+    <div class="info-callout">
+      <strong>সূত্র:</strong> <code>Pre-Stock Target = min(Lower Confidence Bound(D̂), Safe Shelf-Life)</code> — পচন ঝুঁকি ছাড়াই অগ্রিম বাল্ক সংগ্রহ।
+    </div>
+  </section>
+
+  <!-- VIEW 3: Read-Only Order Tracking -->
+  <section id="trackingView" class="tab-panel container page-section">
+    <div class="section-top">
+      <div>
+        <span class="section-eyebrow">ORDER TRACKING</span>
+        <h2>অর্ডার ট্র্যাকিং</h2>
+        <p class="section-sub">অর্ডারের বর্তমান ধাপ দেখুন এবং পছন্দের পণ্যের ID দিয়ে বড় অর্ডার করুন</p>
+      </div>
+
+      <form id="trackSearchForm" class="track-form">
+        <input type="text" id="trackOrderInput" class="input-control" placeholder="অর্ডার আইডি (যেমন: MF-ORD-1001)" />
+        <button type="submit" class="btn-primary">ট্র্যাক করুন</button>
+      </form>
+    </div>
+
+    <div class="tracking-grid">
+      <div class="surface-card">
+        <h3 class="card-heading">আপনার অর্ডারসমূহ</h3>
+        <div id="ordersList" class="orders-stack"></div>
+      </div>
+
+      <div class="surface-card" id="trackerDetailCard"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: User Login & Register -->
+  <section id="authView" class="tab-panel container page-section">
+    <div class="auth-grid">
+      <div class="surface-card">
+        <div class="segmented-tabs">
+          <button type="button" class="seg-btn active" data-auth="loginFormPanel">লগইন</button>
+          <button type="button" class="seg-btn" data-auth="registerFormPanel">নতুন রেজিস্টার</button>
+        </div>
+
+        <form id="loginFormPanel" class="auth-form active">
+          <h2>লগইন করুন</h2>
+          <p class="auth-hint">অর্ডার হিস্ট্রি ও দ্রুত COD-র জন্য লগইন করুন।</p>
+
+          <div class="field-group">
+            <label for="loginPhone">মোবাইল নম্বর</label>
+            <input type="tel" id="loginPhone" class="input-control" placeholder="017XXXXXXXX" required />
+          </div>
+
+          <div class="field-group">
+            <label for="loginPassword">পাসওয়ার্ড</label>
+            <input type="password" id="loginPassword" class="input-control" placeholder="••••••••" required />
+          </div>
+
+          <button type="submit" class="btn-primary full-w">লগইন</button>
+          <button type="button" id="demoLoginBtn" class="btn-secondary full-w">ডেমো ইউজার লগইন</button>
+        </form>
+
+        <form id="registerFormPanel" class="auth-form">
+          <h2>নতুন অ্যাকাউন্ট</h2>
+          <p class="auth-hint">সরাসরি মাঠের ফসল অর্ডার করতে রেজিস্টার করুন।</p>
+
+          <div class="field-group">
+            <label for="regName">পুরো নাম</label>
+            <input type="text" id="regName" class="input-control" placeholder="আপনার নাম" required />
+          </div>
+
+          <div class="field-group">
+            <label for="regPhone">মোবাইল নম্বর</label>
+            <input type="tel" id="regPhone" class="input-control" placeholder="01XXXXXXXXX" required />
+          </div>
+
+          <div class="field-group">
+            <label for="regDistrict">আপনার জেলা</label>
+            <select id="regDistrict" class="input-control" required>
+              <option value="Dhaka">ঢাকা</option>
+              <option value="Sylhet">সিলেট</option>
+              <option value="Chattogram">চট্টগ্রাম</option>
+              <option value="Rajshahi">রাজশাহী</option>
+              <option value="Khulna">খুলনা</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="regAddress">বিস্তারিত ঠিকানা</label>
+            <input type="text" id="regAddress" class="input-control" placeholder="বাসা / রোড / এলাকা" required />
+          </div>
+
+          <div class="field-group">
+            <label for="regPassword">পাসওয়ার্ড</label>
+            <input type="password" id="regPassword" class="input-control" placeholder="কমপক্ষে ৬ অক্ষর" minlength="6" required />
+          </div>
+
+          <button type="submit" class="btn-primary full-w">রেজিস্টার সম্পন্ন করুন</button>
+        </form>
+      </div>
+
+      <div class="surface-card auth-benefits">
+        <span class="section-eyebrow">FEATURES</span>
+        <h3>ক্রেতার সুবিধাসমূহ</h3>
+        <ul class="benefit-list">
+          <li>
+            <strong>১. স্যাম্পল ও বাল্ক অর্ডার</strong>
+            <span>১–২ কেজি স্যাম্পল যাচাই করে ইউনিক ID-তে ১০০+ কেজি অর্ডার।</span>
+          </li>
+          <li>
+            <strong>২. আঞ্চলিক ভাষায় AI সার্চ</strong>
+            <span>স্থানীয় নামে খুঁজলেও AI সঠিক পণ্য ও সাশ্রয়ী হাব বের করে দেয়।</span>
+          </li>
+          <li>
+            <strong>৩. লাইভ অর্ডার ট্র্যাকিং</strong>
+            <span>সংগ্রহ থেকে ডেলিভারি পর্যন্ত প্রতিটি ধাপ দেখার সুবিধা।</span>
+          </li>
+          <li>
+            <strong>৪. দ্রুত COD চেকআউট</strong>
+            <span>জেলা ও ঠিকানা অটো-ফিল হয়ে এক ক্লিকে অর্ডার।</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cartOverlay" class="drawer-backdrop hidden">
+    <aside class="cart-drawer" aria-label="Shopping Cart">
+      <div class="drawer-header">
+        <div>
+          <h3>বাজারের কার্ট</h3>
+          <span class="drawer-sub">ওজন ও দূরত্ব ভিত্তিক ডেলিভারি</span>
+        </div>
+        <button id="closeCartBtn" class="icon-close" type="button" aria-label="Close Cart">&times;</button>
+      </div>
+
+      <div id="cartItemsContainer" class="drawer-items"></div>
+
+      <div class="drawer-footer">
+        <div id="savingsBanner" class="savings-banner hidden">
+          আনুমানিক সাশ্রয়: <strong>৳ <span id="summarySavings">0</span></strong>
+        </div>
+
+        <div class="summary-line"><span>গন্তব্য জেলা</span><strong id="summaryDistrict">ঢাকা</strong></div>
+        <div class="summary-line"><span>মোট ওজন</span><strong><span id="summaryWeight">0</span> কেজি</strong></div>
+        <div class="summary-line"><span>পণ্যের মূল্য</span><strong>৳ <span id="summarySubtotal">0</span></strong></div>
+        <div class="summary-line"><span>ডেলিভারি চার্জ (ওজন ও দূরত্ব)</span><strong>৳ <span id="summaryDelivery">0</span></strong></div>
+        <div class="summary-line total"><span>সর্বমোট (COD)</span><strong>৳ <span id="summaryTotal">0</span></strong></div>
+
+        <form id="checkoutForm" class="checkout-fields">
+          <input type="text" id="customerName" class="input-control" placeholder="আপনার নাম" required />
+          <input type="tel" id="customerPhone" class="input-control" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" required />
+          <input type="text" id="customerAddress" class="input-control" placeholder="বিস্তারিত ঠিকানা" required />
+          <button type="submit" id="placeOrderBtn" class="btn-primary full-w">অর্ডার কনফার্ম করুন (Cash on Delivery)</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div id="orderModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-check">✓</div>
+      <h3>অর্ডার সফলভাবে গৃহীত হয়েছে</h3>
+      <p id="orderModalText"></p>
+      <div class="modal-btns">
+        <button id="goToTrackBtn" class="btn-primary" type="button">অর্ডার ট্র্যাক করুন</button>
+        <button id="closeModalBtn" class="btn-secondary" type="button">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>MatherFosol AI</strong> · Direct Farm-to-Consumer Agri-Marketplace</span>
+      <span>Aethermind 2026 Static Frontend Prototype · UN SDG Target 12.3 &amp; 2.3</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
